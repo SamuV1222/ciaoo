@@ -1,0 +1,27 @@
+function b = assemble_element_b(geom,idTriangolo, f,gt)
+ if nargin < 4, t = 0; end   %
+
+%Estrai i nodi dal triangolo
+nodi = geom.elements.triangles(idTriangolo,:); %indici dei tre nodi
+x= geom.elements.coordinates(nodi,1);
+y= geom.elements.coordinates(nodi,2);
+
+% Calcola le coordinate 
+x1 = x(1); y1 = y(1);
+x2 = x(2); y2 = y(2);
+x3 = x(3); y3 = y(3);
+
+% Calcolo l'area
+Area= 0.5 * abs( (x2-x1) * (y3-y1) - (x3-x1) * (y2-y1) );
+
+% Approssimo f
+xc=mean(x);
+yc=mean(y);
+
+fT = f(xc,yc,t);
+
+
+% Calcola il termine noto 
+b = fT  *(Area/3) * ones(3,1);
+
+end
